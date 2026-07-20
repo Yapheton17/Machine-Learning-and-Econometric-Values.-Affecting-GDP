@@ -1,0 +1,163 @@
+\documentclass[11pt, letterpaper]{article}
+
+% --- Essential Packages ---
+\usepackage[margin=1in]{geometry} % Standardizes margins for a cleaner academic look
+\usepackage{graphicx}             % Required for inserting images
+\usepackage{booktabs}             % Crucial for \toprule, \midrule, \bottomrule in tables
+\usepackage{amsmath}              % For any mathematical notations
+\usepackage{caption}              % Better caption formatting
+\usepackage{hyperref}             % Makes references and citations clickable
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Machine Learning and Econometric Values Affecting GDP},
+}
+
+\title{\textbf{Machine Learning and Econometric Values Affecting GDP}}
+\author{Yaphet Reyes-Powell}
+\date{July 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report provides a rigorous out-of-sample evaluation of traditional univariate, econometric multivariate, and machine learning models in forecasting quarterly Real GDP Growth. Using historical data from the Federal Reserve Economic Data (FRED) database spanning 1990 to late 2025, we evaluate out-of-sample performance across a 12-quarter validation window. Our results indicate that classical statistical models (ARIMA and OLS) outperform complex machine learning architectures (Random Forest and Gradient Boosting) in terms of out-of-sample Root Mean Squared Error (RMSE). We synthesize these mathematical approximations with qualitative, high-frequency signals from the current 2026 geopolitical and monetary environment to establish a precise GDP growth forecast for the upcoming term.
+\end{abstract}
+
+\vspace{0.5cm} % Adds breathing room before the first section
+
+% --- Introduction & Methodology ---
+\section{Introduction \& Methodology}
+Predicting Gross Domestic Product (GDP) growth is a central task for policymakers, corporate strategists, and financial institutions. However, macro-financial data is notoriously noisy, heavily revised, and subject to structural breaks. 
+
+This research project evaluates three distinct paradigms of economic forecasting:
+\begin{enumerate}
+    \item \textbf{Traditional Univariate:} Naive benchmark, Exponential Smoothing (ETS), and Autoregressive Integrated Moving Average (ARIMA). These models rely solely on historical GDP growth trajectories.
+    \item \textbf{Econometric Multivariate:} Ordinary Least Squares (OLS) regression and Autoregressive Integrated Moving Average with Exogenous Regressors (ARIMAX). These leverage structural economic predictors based on macroeconomic theory (e.g., Phillips Curve dynamics and energy prices).
+    \item \textbf{Machine Learning (Ensembles):} Random Forest and Gradient Boosting. These model non-linear interactions across high-dimensional feature spaces without assuming rigid functional forms.
+\end{enumerate}
+
+The structural feature space includes quarterly realizations of \textbf{Real GDP (GDPC1)}, \textbf{Unemployment Rate (UNRATE)}, \textbf{Consumer Price Index (CPIAUCSL)}, and \textbf{WTI Crude Oil Prices (WTISPLC)}. All predictors are converted to stationary rates of change (percentage changes or differences) to avoid spurious regression results.
+
+% --- Empirical Results ---
+\section{Empirical Results \& Model Performance}
+The models were trained on data starting from 1990 up to late 2022. Out-of-Sample (OOS) testing was conducted over a strict chronological 12-quarter holdout window covering the volatile period of 2023-Q1 through 2025-Q4. Table~\ref{tab:model_results} summarizes the accuracy and diagnostic performance of each candidate model.
+
+\begin{table}[htbp]
+\centering
+\caption{Out-of-Sample Model Comparison (2023-Q1 to 2025-Q4)}
+\label{tab:model_results}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model Family / Algorithm} & \textbf{OOS RMSE} & \textbf{Ljung-Box $p$-value} & \textbf{Residual Status} \\
+\midrule
+\multicolumn{4}{l}{\textit{Univariate Baselines}} \\ % \multicolumn fixes the alignment break
+\quad Naive Forecast & 0.393 & -- & -- \\
+\quad Exponential Smoothing (ETS) & 0.431 & -- & -- \\
+\quad ARIMA(1,0,1) & \textbf{0.391} & -- & -- \\
+\midrule
+\multicolumn{4}{l}{\textit{Econometric Multivariate}} \\
+\quad OLS (Theory-Driven) & 0.403 & 0.1255 & Passed (White Noise) \\
+\quad ARIMAX(1,0,1) & 0.404 & 0.0755 & Passed (White Noise) \\
+\midrule
+\multicolumn{4}{l}{\textit{Machine Learning Contenders}} \\
+\quad Random Forest (ML) & 0.499 & 0.1402 & Passed (White Noise) \\
+\quad Gradient Boosting (ML) & 0.496 & \textbf{0.6338} & Passed (White Noise) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A critical diagnostic step in time-series forecasting is verifying that the model's errors (residuals) do not contain any systematic information. The Ljung-Box test was applied to the residuals of each model up to Lag 4 (representing one fiscal year of autocorrelation). 
+
+All models successfully passed the Ljung-Box test ($p > 0.05$), meaning we accept the null hypothesis that the residuals are independent and behave as random white noise. Interestingly, the \textbf{Gradient Boosting} model achieved the highest $p$-value ($0.6338$), indicating extremely clean, non-autocorrelated residuals. However, despite capturing structural signals cleanly, the machine learning models suffered from higher overall OOS RMSE compared to the simpler ARIMA and econometric benchmarks.
+
+% --- Model Visualizations ---
+\section{Model Visualizations}
+To examine the tracking behavior of each model class over the 12-quarter holdout window, the following visual spaces are allocated for the generated Python figures. 
+
+% Tip: Replace `draft` with your actual file path once the Python figures are ready.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image.png}
+  \caption{Comparison of Univariate Time-Series Models over the 2023--2025 validation set.}
+  \label{fig:02_univariate}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{econometric_forecast.png}
+  \caption{Exogenous econometric projections utilizing inflation, unemployment shifts, and oil shocks.}
+  \label{fig:03_econometric}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{ml_forecast.png}
+  \caption{Comparison of non-linear tree-based ensemble regressions over the out-of-sample window.}
+  \label{fig:04_ml}
+\end{figure}
+
+% --- Out-of-Sample Analysis ---
+\section{Out-of-Sample Analysis \& Approximation}
+When analyzing the prediction trajectories from 2023-Q1 to 2025-Q4, a clear behavioral divide emerges between the traditional, econometric, and machine learning models.
+
+The univariate \textbf{ARIMA(1,0,1)} model achieved the lowest overall RMSE ($0.391$). This indicates that quarterly GDP growth possesses a strong mean-reverting property that is highly resilient to overparameterization. Classical time-series properties dominate because macroeconomic variables are heavily subject to structural smoothing by statistical agencies.
+
+The theory-driven \textbf{OLS} ($0.403$) and \textbf{ARIMAX} ($0.404$) models performed closely behind. During periods of massive energy volatility (e.g., the oil price spike in early 2024), these models correctly adjusted their trajectories. For instance, in 2024-Q3, as actual quarterly growth slowed to $0.46\%$, OLS ($0.64\%$) and ARIMAX ($0.50\%$) were much closer than the machine learning models.
+
+The ensemble tree models---\textbf{Random Forest} ($0.499$) and \textbf{Gradient Boosting} ($0.496$)---struggled during periods of sharp acceleration or deceleration. Because tree-based models cannot extrapolate values outside the range of their training data, they continuously predicted a conservative return to the historical mean. This resulted in an underprediction of the rapid $1.15\%$ expansion in 2023-Q2, where Random Forest predicted only $0.08\%$. Conversely, during the $0.16\%$ economic contraction in 2024-Q4, Gradient Boosting overpredicted growth at $0.99\%$ due to a lag in capturing sudden structural turns.
+
+% --- The Next-Term Forecast ---
+\section{The Next-Term Forecast \& Approximation}
+To approximate the upcoming term, we must exploit the temporal shift designed in our data pipeline. Because our target variable is shifted by one quarter ($y_t = \text{GDP}_{t+1}$), a model prediction on the row dated \textbf{2025-10-01} (Q4 2025) is mathematically forecasting the GDP growth rate for the first quarter of 2026 (\textbf{2026-Q1}).
+
+Table~\ref{tab:next_term_predictions} highlights the model forecasts generated for the 2026-Q1 target based on data compiled up to late 2025.
+
+\begin{table}[htbp]
+\centering
+\caption{Model Projections for 2026-Q1 Real GDP Growth}
+\label{tab:next_term_predictions}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model Archetype} & \textbf{Quarterly Growth (\%)} & \textbf{Annualized Rate (\%)} \\
+\midrule
+Naive Baseline & 0.518 & 2.07 \\
+ARIMA (Univariate) & 0.500 & 2.00 \\
+ARIMAX (Econometric) & 0.425 & 1.70 \\
+OLS (Econometric) & 0.549 & 2.20 \\
+Random Forest (ML) & 0.576 & 2.30 \\
+Gradient Boosting (ML) & 0.973 & 3.89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The projections fall into two clusters:
+\begin{itemize}
+    \item \textbf{The Core Consensus (1.7\% -- 2.3\% annualized):} Led by OLS ($0.549\%$), Random Forest ($0.576\%$), and the Naive/ARIMA univariate models. These suggest steady, moderate expansion continuing directly from the momentum of late 2025.
+    \item \textbf{The Aggressive Expansion (3.9\% annualized):} Predicted solely by Gradient Boosting ($0.973\%$). This model highly weighted late 2025's strong labor and business investment figures, projecting a massive breakout in early 2026.
+\end{itemize}
+
+% --- Global Context ---
+\section{Global Geopolitical \& Macroeconomic Context (2026)}
+To determine which forecasting path is most likely to materialize, we must synthesize our statistical models with qualitative indicators from the current 2026 geopolitical and monetary landscape:
+
+\begin{itemize}
+    \item \textbf{The Energy Ceasefire:} In mid-2026, the newly brokered ceasefire between the United States and Iran has immediately relieved pressure on the Strait of Hormuz. WTI crude prices, which spiked over the winter, have fallen sharply, leading to a $-0.4\%$ monthly contraction in consumer prices in June. This energy relief will act as a major tailwind for consumer spending, making the conservative ARIMAX forecast ($0.425\%$) highly unlikely.
+    \item \textbf{The Core Inflation Acceleration:} Despite falling energy costs, core PCE inflation reaccelerated to a $4.3\%$ annualized pace in early 2026. This reflects sticky domestic services inflation, wage gains, and AI-related equipment hardware bottlenecks. 
+    \item \textbf{Monetary Policy Hold:} The Federal Reserve, under its new leadership, has maintained a restrictive wait-and-see stance, keeping the federal funds rate locked in the $3.50\%$--$3.75\%$ range. These high interest rates continue to severely restrict residential housing activity and credit-sensitive consumer durables. This restrictive policy fully rules out the hyper-expansionary Gradient Boosting forecast of $0.973\%$.
+    \item \textbf{The AI Capex Boom:} Business investment has surged at a robust $10.6\%$ annualized rate, driven by massive corporate infrastructure spending on information processing equipment and intellectual property.
+\end{itemize}
+
+% --- Conclusion ---
+\section{Conclusion: Synthesis and Final Forecast}
+In synthesizing the empirical accuracy of our out-of-sample testing with high-frequency 2026 macro-indicators, we find that the U.S. economy is navigating a highly bifurcated landscape. While high financing costs constrain consumption, robust AI capital expenditure and falling energy prices are preventing a slowdown.
+
+Consequently, the econometric \textbf{OLS projection} and the \textbf{Random Forest approximation} represent the most robust, theoretically sound trajectories. This places the expected GDP growth rate firmly in the $0.52\%$--$0.55\%$ quarterly range. 
+
+Taking into account the rapid drop in energy inflation from the June ceasefire, which has boosted final sales to private domestic purchasers, we project the precise quarterly Real GDP growth rate for the next term to be \textbf{0.53\%} (which translates to a solid, above-trend annualized rate of \textbf{2.12\%}).
+
+\end{document}
